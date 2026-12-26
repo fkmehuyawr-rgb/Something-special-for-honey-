@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,9 +15,7 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   min-height: 100vh;
@@ -26,14 +25,134 @@ body {
   font-family: 'Poppins',sans-serif;
 }
 
-body.waiting-for-gift {
-  overflow: hidden;
+body.waiting-for-gift { overflow: hidden; }
+
+button { font: inherit; cursor: pointer; }
+
+/* PASSWORD SCREEN */
+
+#lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(145deg,#f9dce9,#e5d8fa,#f8e8f5);
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
+.lock-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 32px 25px;
+  border: 1px solid #ffffffb8;
+  border-radius: 30px;
+  background: #ffffffa8;
+  box-shadow: 0 15px 45px #a77da833;
+  backdrop-filter: blur(12px);
+  animation: fadeUp 1s both;
 }
+
+.lock-icon {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+.lock-card h2 {
+  font-family: 'Great Vibes',cursive;
+  font-weight: 400;
+  font-size: 52px;
+  color: #a174aa;
+}
+
+.lock-card p {
+  font-size: 12px;
+  color: #92779a;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+#password-dots {
+  display: flex;
+  justify-content: center;
+  gap: 17px;
+  margin: 28px 0;
+}
+
+.password-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #bd91c5;
+  background: transparent;
+  transition: .2s;
+}
+
+.password-dot.filled {
+  background: #b783be;
+  box-shadow: 0 0 10px #b783be77;
+}
+
+#keypad {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.key {
+  height: 57px;
+  border: 1px solid #ffffff;
+  border-radius: 17px;
+  background: linear-gradient(145deg,#fff,#f5dfef);
+  color: #93669b;
+  font-size: 21px;
+  font-weight: 500;
+  box-shadow: 0 5px 12px #aa82b322;
+  transition: .2s;
+}
+
+.key:active {
+  transform: scale(.92);
+  background: #e8c9e9;
+}
+
+.key.special {
+  font-size: 17px;
+  background: #eedcf0;
+}
+
+#unlock-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border: 0;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(100deg,#c18bbd,#a77db9);
+  box-shadow: 0 7px 20px #aa82b344;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+#unlock-btn:active { transform: scale(.97); }
+
+#error-message {
+  min-height: 22px;
+  color: #d05c8c !important;
+  font-size: 11px !important;
+  margin-top: 12px !important;
+}
+
+.lock-footer {
+  margin-top: 18px;
+  font-size: 11px;
+  color: #a17da8;
+}
+
+/* EXISTING WEBSITE DESIGN */
 
 #intro {
   min-height: 100vh;
@@ -98,20 +217,10 @@ h1 {
   animation: bob 3s ease-in-out infinite;
 }
 
-.sticker-left {
-  left: 7%;
-  bottom: 12%;
-}
+.sticker-left { left: 7%; bottom: 12%; }
+.sticker-right { right: 7%; top: 12%; animation-delay: 1s; }
 
-.sticker-right {
-  right: 7%;
-  top: 12%;
-  animation-delay: 1s;
-}
-
-#main {
-  display: none;
-}
+#main { display: none; }
 
 .hero {
   min-height: 100vh;
@@ -128,14 +237,9 @@ h1 {
   margin: 15px 0;
 }
 
-.hero p {
-  font-size: 13px;
-  line-height: 2;
-}
+.hero p { font-size: 13px; line-height: 2; }
 
-.gift-area {
-  margin: 35px 0 10px;
-}
+.gift-area { margin: 35px 0 10px; }
 
 .gift {
   display: block;
@@ -147,14 +251,9 @@ h1 {
   transition: .4s;
 }
 
-.gift:hover {
-  transform: scale(1.14) rotate(-8deg);
-}
+.gift:hover { transform: scale(1.14) rotate(-8deg); }
 
-.tap-hint {
-  font-size: 12px;
-  color: #92779a;
-}
+.tap-hint { font-size: 12px; color: #92779a; }
 
 #gift-message {
   display: none;
@@ -168,22 +267,11 @@ h1 {
   animation: fadeUp .9s both;
 }
 
-#gift-message h2 {
-  font-size: 48px;
-}
+#gift-message h2 { font-size: 48px; }
+#after-gift { display: none; }
 
-#after-gift {
-  display: none;
-}
-
-.section {
-  padding: 78px 20px;
-  text-align: center;
-}
-
-.section h2 {
-  color: #a174aa;
-}
+.section { padding: 78px 20px; text-align: center; }
+.section h2 { color: #a174aa; }
 
 .subtitle {
   font-size: 12px;
@@ -207,9 +295,7 @@ h1 {
   transition: .4s;
 }
 
-.photo:nth-child(even) {
-  transform: rotate(2deg);
-}
+.photo:nth-child(even) { transform: rotate(2deg); }
 
 .photo:hover {
   transform: rotate(0) translateY(-7px) scale(1.03);
@@ -248,9 +334,7 @@ h1 {
   transition: .35s;
 }
 
-.quote:hover {
-  transform: translateY(-5px);
-}
+.quote:hover { transform: translateY(-5px); }
 
 .letter {
   max-width: 680px;
@@ -272,9 +356,7 @@ h1 {
   font-weight: 400;
 }
 
-.letter p {
-  margin-bottom: 16px;
-}
+.letter p { margin-bottom: 16px; }
 
 .signature {
   font-family: 'Great Vibes',cursive;
@@ -371,6 +453,65 @@ footer p {
 </head>
 
 <body class="waiting-for-gift">
+
+<!-- PASSWORD LOCK -->
+
+<div id="lock-screen">
+
+  <div class="lock-card">
+
+    <div class="lock-icon">🔐</div>
+
+    <h2>For Someone Special</h2>
+
+    <p>
+      A little surprise is waiting for you.<br>
+      Enter the secret code to unlock it ♡
+    </p>
+
+    <div id="password-dots">
+      <span class="password-dot"></span>
+      <span class="password-dot"></span>
+      <span class="password-dot"></span>
+      <span class="password-dot"></span>
+    </div>
+
+    <div id="keypad">
+
+      <button class="key" onclick="pressNumber('1')">1</button>
+      <button class="key" onclick="pressNumber('2')">2</button>
+      <button class="key" onclick="pressNumber('3')">3</button>
+
+      <button class="key" onclick="pressNumber('4')">4</button>
+      <button class="key" onclick="pressNumber('5')">5</button>
+      <button class="key" onclick="pressNumber('6')">6</button>
+
+      <button class="key" onclick="pressNumber('7')">7</button>
+      <button class="key" onclick="pressNumber('8')">8</button>
+      <button class="key" onclick="pressNumber('9')">9</button>
+
+      <button class="key special" onclick="clearPassword()">C</button>
+      <button class="key" onclick="pressNumber('0')">0</button>
+      <button class="key special" onclick="deleteNumber()">⌫</button>
+
+    </div>
+
+    <button id="unlock-btn" onclick="checkPassword()">
+      Unlock My Surprise ♡
+    </button>
+
+    <p id="error-message"></p>
+
+    <div class="lock-footer">
+      Made with love, just for you 💗
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ORIGINAL WEBSITE -->
 
 <section id="intro">
 
@@ -588,8 +729,72 @@ footer p {
 
 <script>
 
-let giftOpened = false;
+let enteredPassword = "";
+const correctPassword = "1310";
 
+function pressNumber(number) {
+
+  if(enteredPassword.length >= 4) return;
+
+  enteredPassword += number;
+
+  updateDots();
+
+  if(enteredPassword.length === 4) {
+    setTimeout(checkPassword, 250);
+  }
+
+}
+
+function deleteNumber() {
+  enteredPassword = enteredPassword.slice(0,-1);
+  updateDots();
+  document.getElementById("error-message").textContent = "";
+}
+
+function clearPassword() {
+  enteredPassword = "";
+  updateDots();
+  document.getElementById("error-message").textContent = "";
+}
+
+function updateDots() {
+
+  const dots = document.querySelectorAll(".password-dot");
+
+  dots.forEach((dot,index) => {
+    dot.classList.toggle("filled",index < enteredPassword.length);
+  });
+
+}
+
+function checkPassword() {
+
+  if(enteredPassword === correctPassword) {
+
+    const screen = document.getElementById("lock-screen");
+
+    screen.style.transition = "opacity .6s";
+    screen.style.opacity = "0";
+
+    setTimeout(() => {
+      screen.style.display = "none";
+    },600);
+
+  } else {
+
+    document.getElementById("error-message").textContent =
+      "Oops! Wrong password. Try again ♡";
+
+    enteredPassword = "";
+    updateDots();
+
+  }
+
+}
+
+
+let giftOpened = false;
 
 function enterSite() {
 
@@ -602,7 +807,6 @@ function enterSite() {
   createFloatingDecorations();
 
 }
-
 
 function openGift() {
 
